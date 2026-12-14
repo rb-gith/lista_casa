@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FBF6E9">
+<meta name="description" content="Your shopping list, shown live on an old phone at home. Sorts itself by shop area.">
+<title>Lista Casa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="home" class="view paper">
+  <header class="topbar">
+    <h1 id="home-title">Lista Casa</h1>
+    <button class="icon-btn" id="menu-btn" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <div class="add-zone">
+    <form id="add-form" class="add-bar" autocomplete="off">
+      <input type="text" id="add-input" maxlength="80" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Add">
+      <button id="add-btn" class="add-btn" aria-label="Add">+</button>
+    </form>
+    <div id="sugg" class="sugg" hidden></div>
+  </div>
+  <div id="list"></div>
+</div>
+<div id="board" class="board" hidden>
+  <button class="board-menu" data-act="menu" aria-label="Menu">⋯</button>
+  <div id="board-body"></div>
+  <p id="board-foot" class="board-foot"></p>
+</div>
+<div id="page" class="view" hidden></div>
+<div id="toast" class="toast" role="status" hidden><span class="toast-msg"></span><button type="button" class="toast-btn" hidden></button></div>
+<dialog id="sheet" class="sheet"></dialog>
+
+<script src="lang.js"></script>
+<script src="qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
