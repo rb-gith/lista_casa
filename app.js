@@ -897,6 +897,7 @@ async function joinCode(code) {
   render();
   toast(tr('boardReady'));
   poll();
+  scheduleCheck();
 }
 function stopBoard() {
   if (!isBoard() || !confirm(tr('confirmBoardStop'))) return;
@@ -952,8 +953,10 @@ function renderBoardFoot() {
     const n = b.i.length + b.more;
     if (n) parts.push(tr(n === 1 ? 'thing1' : 'thingsN', n));
     parts.push(tr('updated', ago(b.ts)));
+  } else {
+    parts.push(pollFailed || !navigator.onLine ? tr('cantReach') : tr('stillWaiting'));
   }
-  const stale = !navigator.onLine || (b.checked && Date.now() - b.checked > 3 * POLL_MS + 15000) || (!b.checked && b.got);
+  const stale = b.got && (!navigator.onLine || (b.checked && Date.now() - b.checked > 3 * POLL_MS + 15000) || !b.checked);
   const foot = $('#board-foot');
   foot.textContent = parts.join(' · ');
   if (stale) {
@@ -975,7 +978,7 @@ function fitBoard() {
 }
 addEventListener('resize', () => fitBoard());
 
-let polling = false;
+let polling = false, pollFailed = false;
 async function poll() {
   if (!isBoard() || !navigator.onLine) { renderBoardFoot(); return; }
   if (polling) return;
@@ -1011,13 +1014,24 @@ async function poll() {
       return;
     }
     boardData.checked = Date.now();
+    pollFailed = false;
     saveBoard();
     if (changed && !board.hidden) renderBoard();
     else renderBoardFoot();
-  } catch (e) { renderBoardFoot(); }
+  } catch (e) { pollFailed = true; renderBoardFoot(); }
   polling = false;
 }
-setInterval(() => { if (isBoard()) poll(); else if (isSender()) sendIfNeeded(); }, POLL_MS);
+/* Every 30 seconds; every 4 seconds while the home screen still waits for its first list */
+let nextCheck = null;
+function scheduleCheck() {
+  clearTimeout(nextCheck);
+  const waiting = isBoard() && !(boardData && boardData.got);
+  nextCheck = setTimeout(() => {
+    if (isBoard()) poll(); else if (isSender()) sendIfNeeded();
+    scheduleCheck();
+  }, waiting ? 4000 : POLL_MS);
+}
+scheduleCheck();
 addEventListener('online', () => { poll(); sendIfNeeded(); });
 addEventListener('offline', renderBoardFoot);
 document.addEventListener('visibilitychange', () => {

@@ -1,5 +1,5 @@
 // Bump VERSION whenever any app file changes, so phones download the new version.
-const VERSION = 'v1';
+const VERSION = 'v2';
 // Named listacasa- (not lista-): Lista's own offline helper clears every cache starting with lista-.
 const CACHE = 'listacasa-' + VERSION;
 const ASSETS = [

@@ -127,6 +127,8 @@ const TEXT = {
     hAgo: '{} h ago',
     offlineSince: 'no connection since {}',
     offlineNow: 'no connection',
+    stillWaiting: 'Checking every few seconds. On your phone, keep the code open, with internet on.',
+    cantReach: 'Can’t reach the mailbox. Check this phone’s Wi-Fi.',
     // Ready-made areas
     a_fruit: 'Fruit and veg',
     a_bakery: 'Bread and bakery',
@@ -257,6 +259,8 @@ const TEXT = {
     hAgo: '{} h fa',
     offlineSince: 'senza connessione dalle {}',
     offlineNow: 'senza connessione',
+    stillWaiting: 'Controllo ogni pochi secondi. Sul telefono tieni aperto il codice, con internet acceso.',
+    cantReach: 'Non riesco a raggiungere la casella. Controlla il Wi-Fi di questo telefono.',
     a_fruit: 'Frutta e verdura',
     a_bakery: 'Pane e forno',
     a_dairy: 'Latticini e uova',
